@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ultron</string>
+    <string name="accessibility_service_label">Ultron</string>
+    <string name="accessibility_service_description">Enables Ultron Voice Assistant to inspect active UI layouts and execute verified touch gestures for Boss when explicitly requested.</string>
+    <string name="notification_listener_label">Ultron</string>
+    <string name="foreground_notification_channel">Ultron Voice Engine</string>
+    <string name="foreground_notification_title">Ultron</string>
+    <string name="foreground_notification_text">standby — say hey ultron or shake phone</string>
+</resources>

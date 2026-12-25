@@ -1,0 +1,6 @@
+{
+  "name": "Ultron",
+  "description": "Strict-monochrome HUD companion and complete native Kotlin + Jetpack Compose Android Studio project generator for Ultron Voice Assistant v3.0 (com.ultron.assistant).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
