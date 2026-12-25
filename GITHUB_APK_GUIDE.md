@@ -9,10 +9,11 @@ Is repository mein pehle se sab kuch ready hai — PC ki koi zaroorat nahi hai:
 
 ## Phone se Ultron-debug.apk Kaise Banayein (5 Simple Steps)
 
-1. **AI Studio se GitHub par push karein**: Chat mein jo **GitHub** button dikh raha hai uspar tap karein, apna naya **Private** repo (jaise `ultron-android`) banayein/select karein, aur branch **`main`** par push kar dein.
-2. **Actions tab kholein**: Phone ke Chrome mein **github.com** login karke apna `ultron-android` repo kholein aur **Actions** tab par tap karein.
+1. **AI Studio se GitHub par push karein**: Chat mein jo **GitHub** button dikh raha hai uspar tap karein, apna naya **Private** repo (jaise `ultron-android-private`) banayein/select karein, aur branch **`main`** par push kar dein.
+   - *Agar purana repo galti se Public ban gaya hai:* GitHub par us repo mein **Settings → Danger Zone → Change repository visibility → Change to private** tap karke Private kar dein (ya naya Private repo banakar wahan push karein).
+2. **Actions tab kholein**: Phone ke Chrome mein **github.com** login karke apna Private repo kholein aur **Actions** tab par tap karein.
 3. **Build chalayein**: Push hote hi **Build Ultron Debug APK** apne aap start ho jayega. Agar start na ho to **Build Ultron Debug APK → Run workflow → Run workflow** par tap karein.
-4. **3–5 minute wait karein**: Jab green tick (✓) aa jaye, us run par tap karein.
+4. **3–5 minute wait karein**: Workflow direct `ubuntu-latest` ke pre-installed `ANDROID_HOME` aur `gradle/actions/setup-gradle@v4` se build karta hai (koi crashing `sdkmanager` step nahi hai). Jab green tick (✓) aa jaye, us run par tap karein.
 5. **APK download & install karein**: Neeche **Artifacts** section mein **`Ultron-debug`** par tap karke ZIP download karein → extract karke **`Ultron-debug.apk`** install karein.
 
 ## Android 13 First-Run Setup
