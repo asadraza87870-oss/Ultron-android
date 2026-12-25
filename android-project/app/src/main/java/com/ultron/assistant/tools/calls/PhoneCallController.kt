@@ -50,6 +50,7 @@ class PhoneCallController(private val context: Context) {
         }.getOrElse { "Call permission missing or failed: ${it.message}" }
     }
 
+    @Suppress("DEPRECATION")
     @SuppressLint("MissingPermission")
     fun endActiveCall(): String {
         val tm = context.getSystemService(Context.TELECOM_SERVICE) as TelecomManager

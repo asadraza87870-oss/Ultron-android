@@ -82,6 +82,7 @@ fun SettingsScreen(
     onOpenSecurity: () -> Unit
 ) {
     val palette = LocalUltronPalette.current
+    @Suppress("DEPRECATION")
     val clipboard = LocalClipboardManager.current
     var showApiKeyEditor by remember { mutableStateOf(false) }
     var apiKeyDraft by remember { mutableStateOf("") }

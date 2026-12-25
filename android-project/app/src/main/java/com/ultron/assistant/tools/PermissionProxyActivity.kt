@@ -12,6 +12,7 @@ class PermissionProxyActivity : Activity() {
         var onProjectionResult: ((Int, Intent?) -> Unit)? = null
     }
 
+    @Suppress("DEPRECATION")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val mgr = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager

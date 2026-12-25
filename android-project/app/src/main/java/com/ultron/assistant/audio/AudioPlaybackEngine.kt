@@ -39,7 +39,7 @@ class AudioPlaybackEngine(
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                tts?.language = Locale("en", "IN")
+                tts?.language = Locale.forLanguageTag("en-IN")
                 tts?.setSpeechRate(speed)
             }
         }

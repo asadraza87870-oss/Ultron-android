@@ -57,6 +57,7 @@ class EmergencySosController(private val context: Context) {
         if (contactNumber.isBlank()) return "Configure an emergency contact number first."
         return runCatching {
             val sms = context.getSystemService(SmsManager::class.java)
+                ?: return "SMS service unavailable on this device."
             sms.sendTextMessage(contactNumber, null, message, null, null)
             "SOS SMS dispatched to $contactNumber."
         }.getOrElse { "SOS SMS failed: ${it.message}" }
