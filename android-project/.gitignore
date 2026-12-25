@@ -1,0 +1,32 @@
+# Android & Gradle build outputs
+*.iml
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+.idea/
+
+# Signing keys & secrets (never commit)
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# Compiled APKs / bundles
+*.apk
+*.aab
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Explicitly keep Gradle Wrapper committed for GitHub Actions
+!gradlew
+!gradlew.bat
+!gradle/
+!gradle/wrapper/
+!gradle/wrapper/gradle-wrapper.properties
+!gradle/wrapper/gradle-wrapper.jar

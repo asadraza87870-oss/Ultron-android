@@ -1,0 +1,78 @@
+name: Build Ultron Debug APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate Android project directory
+        id: locate
+        run: |
+          if [ -f "app/build.gradle.kts" ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f "android-project/app/build.gradle.kts" ]; then
+            echo "dir=android-project" >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not locate app/build.gradle.kts"
+            exit 1
+          fi
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK (API 36)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
+
+      - name: Cache Gradle packages and build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Grant execute permission to gradlew
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: chmod +x gradlew
+
+      - name: Verify Gradle Wrapper files exist
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: |
+          test -f gradlew
+          test -f gradle/wrapper/gradle-wrapper.properties
+          test -f gradle/wrapper/gradle-wrapper.jar
+
+      - name: Build Debug APK
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Rename APK to Ultron-debug.apk
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Ultron-debug.apk
+          ls -lh Ultron-debug.apk
+
+      - name: Upload Ultron-debug artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ultron-debug
+          path: ${{ steps.locate.outputs.dir }}/Ultron-debug.apk
+          if-no-files-found: error
+          retention-days: 30

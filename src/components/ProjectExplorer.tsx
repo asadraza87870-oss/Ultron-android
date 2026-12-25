@@ -6,7 +6,7 @@ interface ProjectExplorerProps {
   initialFileQuery?: string;
 }
 
-const CATEGORIES = ['all', 'gradle', 'resources', 'core', 'ui', 'audio & live', 'vision & creator', 'tools', 'data & prompt', 'tests'];
+const CATEGORIES = ['all', 'github', 'gradle', 'resources', 'core', 'ui', 'audio & live', 'vision & creator', 'tools', 'data & prompt', 'tests'];
 
 export function ProjectExplorer({ initialFileQuery = '' }: ProjectExplorerProps) {
   const [search, setSearch] = useState(initialFileQuery);

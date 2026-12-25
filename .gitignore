@@ -6,3 +6,26 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Android & Gradle ignores (keep wrapper committed for GitHub Actions)
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.gradle/
+android-project/.gradle/
+android-project/build/
+android-project/app/build/
+android-project/local.properties
+*.apk
+*.aab
+!android-project/gradlew
+!android-project/gradlew.bat
+!android-project/gradle/
+!android-project/gradle/wrapper/
+!android-project/gradle/wrapper/gradle-wrapper.properties
+!android-project/gradle/wrapper/gradle-wrapper.jar
+!gradlew
+!gradlew.bat
+!gradle/wrapper/gradle-wrapper.properties
+!gradle/wrapper/gradle-wrapper.jar
